@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>MEDcaça</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <header>
+            <h1>MEDcaça</h1>
+            <p>Cace as palavras destacadas no texto</p>
+            <div class="date-selector">
+                <label for="day-select">Jogo de: </label>
+                <select id="day-select"></select>
+            </div>
+        </header>
+        
+        <div id="case-text" class="case-text">Carregando caso clínico...</div>
+
+        <div class="game-container">
+            <div id="word-grid" class="word-grid"></div>
+            <svg id="selection-svg" class="selection-layer"></svg>
+        </div>
+
+        <div id="result" class="result hidden"></div>
+
+        <div class="controls">
+            <div class="stat-box">
+                <small>TEMPO</small>
+                <span id="timer" class="counter">15:00</span>
+            </div>
+            <button id="clearBtn">LIMPAR</button>
+        </div>
+
+        <footer class="watermark">Larissa Nacif</footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
