@@ -64,18 +64,14 @@ function generateGrid(words, seed) {
     words.forEach((word, index) => {
         let placed = false;
         let attempts = 0;
-        // As duas últimas palavras da lista TENTARÃO ser diagonais
         const mustBeDiag = (index >= words.length - 2);
 
         while (!placed && attempts < 2000) {
             attempts++;
-            // Se for uma das eleitas para diagonal, tenta diagonal nos primeiros 1000 intentos
-            // Se não couber de jeito nenhum após 1000 tentativas, ela tenta H ou V para não travar o jogo
             let type;
             if (mustBeDiag && attempts < 1000) {
-                type = 2; // Diagonal
+                type = 2;
             } else {
-                // Alterna entre Horizontal (0) e Vertical (1)
                 type = Math.floor(seededRandom(internalSeed++) * 2);
             }
 
@@ -232,7 +228,7 @@ function showEndDisplay(won, duration) {
     res.classList.remove("hidden");
     if(won) {
         res.innerHTML = `<h2>Parabéns!🎈</h2><p>Você caçou todas as palavras em <strong>${duration}</strong>!</p>
-        <button id="shareBtn" class="share-btn">COMPARTILHAR RESULTADO</button>`;
+        <button id="shareBtn" class="share-btn">Compartilhar Rresultado</button>`;
         document.getElementById("shareBtn").onclick = () => {
             const txt = `Joguei MEDcaça (${new Date(currentSelectedDate).toLocaleDateString('pt-BR')})\nCacei as palavras em ${duration}!\n#MedGrupo #MEDcaça`;
             navigator.clipboard.writeText(txt);

@@ -10,12 +10,45 @@
 * { box-sizing: border-box; font-family: "Courier New", monospace; }
 body { margin: 0; background: var(--bg-main); color: var(--text-main); text-align: center; overflow-x: hidden; }
 
+/* Botão Voltar Fixo */
+.back-link {
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    z-index: 1000;
+    text-decoration: none;
+    color: var(--accent);
+    background: var(--bg-secondary);
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: 1px solid var(--accent);
+    font-size: 0.8rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: 0.2s;
+}
+.back-link:hover { background: var(--accent); color: var(--bg-main); }
+.back-link .arrow { font-size: 1rem; }
+
 .app { width: 95%; max-width: 850px; margin: auto; padding: 20px; min-height: 100vh; position: relative; }
 
-header h1 { color: var(--accent); font-size: 2.5rem; margin-bottom: 5px; }
+/* PADRÃO DE TÍTULO E SUBTÍTULO */
+header { margin-top: 40px; } 
+.main-title { 
+    color: var(--accent); 
+    font-size: 2.8rem; 
+    font-weight: bold; 
+    margin-bottom: 20px; 
+}
+.main-subtitle { 
+    font-size: 1.1rem; 
+    opacity: 0.9;
+    margin-bottom: 20px; 
+}
 
-/* 1. ESPAÇO ENTRE DATA E TEXTO */
-.date-selector { margin-bottom: 35px; } 
+.date-selector { margin-bottom: 20px; } 
 
 .date-selector select { 
     background: var(--bg-secondary); 
@@ -70,7 +103,6 @@ header h1 { color: var(--accent); font-size: 2.5rem; margin-bottom: 5px; }
 .stat-box small { font-size: 0.6rem; color: var(--accent); font-weight: bold; }
 .counter { font-size: 1.3rem; font-weight: bold; }
 
-/* 3. BOTÃO LIMPAR PREENCHIDO */
 #clearBtn {
   background: var(--accent);
   color: #121616;
@@ -82,7 +114,6 @@ header h1 { color: var(--accent); font-size: 2.5rem; margin-bottom: 5px; }
   font-size: 0.9rem;
 }
 
-/* 3. BOTÃO COMPARTILHAR PREENCHIDO */
 .share-btn {
   background: var(--accent);
   color: #121616;
@@ -99,11 +130,12 @@ header h1 { color: var(--accent); font-size: 2.5rem; margin-bottom: 5px; }
 .result { margin: 20px auto; padding: 25px; border: 2px solid var(--accent); border-radius: 12px; background: var(--bg-secondary); max-width: 450px; }
 .hidden { display: none !important; }
 
-/* 4. MARCA D'ÁGUA FONTE PADRÃO */
 .watermark { position: fixed; bottom: 20px; right: 20px; opacity: 0.25; font-size: 0.8rem; pointer-events: none; z-index: 100; }
 
 @media (max-width: 600px) {
   .word-grid { grid-template-columns: repeat(14, 25px); }
   .cell { width: 25px; height: 25px; font-size: 0.75rem; }
   .stat-box, #clearBtn { min-width: 100px; height: 50px; }
+  .main-title { font-size: 2.2rem; }
+  .back-link { font-size: 0.7rem; padding: 6px 10px; }
 }
